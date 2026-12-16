@@ -10,7 +10,7 @@ permissions:
   issues: write
 jobs:
   bot:
-    uses: DucanhDaniel/ci-triage-bot/.github/workflows/triage.yml@main   # đang thử, sẽ đổi sang @v1
+    uses: DucanhDaniel/ci-triage-bot/.github/workflows/triage.yml@v1
     # Bỏ dấu # ở 2 dòng dưới để có thêm nguyên nhân và cách sửa (cần secret CLAUDE_CODE_OAUTH_TOKEN):
     secrets:
       claude_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
