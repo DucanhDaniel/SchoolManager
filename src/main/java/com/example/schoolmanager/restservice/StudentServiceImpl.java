@@ -50,7 +50,7 @@ public class StudentServiceImpl implements StudentService{
     @Override
     public String deleteStudent(String studentId) {
         Student student = studentDAO.findByStudentId(studentId);
-        if (student == null) throw new RuntimeException("StudentId not found!");
+        if (student == null) return "StudentId not found!";
         return studentDAO.deleteById(student.getId());
     }
 
