@@ -1,0 +1,16 @@
+name: CI bot
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+permissions:
+  actions: read          # đọc log của lần chạy lỗi
+  contents: read         # đọc code ở commit lỗi
+  pull-requests: write   # bình luận, đặt gợi ý sửa
+  issues: write
+jobs:
+  bot:
+    uses: DucanhDaniel/ci-triage-bot/.github/workflows/triage.yml@main   # đang thử, sẽ đổi sang @v1
+    # Bỏ dấu # ở 2 dòng dưới để có thêm nguyên nhân và cách sửa (cần secret CLAUDE_CODE_OAUTH_TOKEN):
+    # secrets:
+    #   claude_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
