@@ -42,6 +42,11 @@ public class SchoolController {
         return studentService.getStudentById(id);
     }
 
+    @GetMapping("/students/search")
+    public List<Student> searchStudents(@RequestParam String name) {
+        return studentService.searchByName(name);
+    }
+
     @PutMapping("/students/addAll")
     public void addAllStudents(@RequestBody List<Student> students) {
         for (Student student : students)
